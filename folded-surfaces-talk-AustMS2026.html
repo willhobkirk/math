@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="/pics/logo.png">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.2.0/model-viewer.min.js"></script>
+    <title>Mathematics talk</title>
+
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$']],
+          displayMath: [['\\[', '\\]']],
+        },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+        },
+      };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" onerror="document.getElementById('math-warning').hidden = false"></script>
+    <style>
+      /* Theme and typography */
+      :root {
+        --paper: #fff;
+        --ink: #181818;
+        --muted: #666;
+        --body-size: 30px;
+        --figure-gap: 40px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Georgia, 'Times New Roman', serif;
+      }
+      h1,
+      h2 {
+        font-weight: normal;
+        line-height: 1.18;
+        margin: 0 0 38px;
+      }
+      h1 {
+        font-size: 1.933333em;
+        max-width: 950px;
+      }
+      h2 {
+        font-size: 1.433333em;
+      }
+      p {
+        margin: 0 0 24px;
+      }
+      ul,
+      ol {
+        margin: 22px 0;
+        padding-left: 1.25em;
+      }
+      li {
+        margin: 14px 0;
+        padding-left: 6px;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 4px;
+      }
+      code {
+        font-size: 0.8em;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 0.8em;
+      }
+      .statement {
+        margin: 32px 0;
+      }
+      .statement p:first-child {
+        margin-bottom: 14px;
+      }
+      .statement .label {
+        font-weight: bold;
+      }
+      .proof-end {
+        text-align: right;
+        margin-top: 0;
+      }
+      mjx-container[display='true'] {
+        margin: 1em 0 !important;
+      }
+
+      /* Fixed slide canvas; the navigation script scales it to the window. */
+      #deck {
+        width: 1200px;
+        height: 675px;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) scale(var(--scale, 1));
+      }
+      .slide {
+        display: none;
+        position: absolute;
+        inset: 0;
+        padding: 66px 86px 72px;
+        overflow: hidden;
+        font-size: calc(var(--body-size) * var(--text-scale, 1));
+        line-height: 1.5;
+      }
+      .slide.active {
+        display: block;
+      }
+      .title-slide {
+        flex-direction: column;
+        justify-content: center;
+      }
+      .title-slide.active {
+        display: flex;
+      }
+      .title-slide .author {
+        margin-top: 12px;
+        margin-bottom: 5px;
+      }
+
+      /* Figure layouts: optional full-width header above a two-column body.
+         figure-slide and slide-figure are equivalent names. */
+      .figure-slide,
+      .slide-figure,
+      .two-figures {
+        flex-direction: column;
+        gap: 24px;
+      }
+      .slide.figure-slide.active,
+      .slide.slide-figure.active,
+      .slide.two-figures.active {
+        display: flex;
+      }
+      .slide-header {
+        flex: 0 0 auto;
+        min-width: 0;
+      }
+      .slide-header > :last-child {
+        margin-bottom: 0;
+      }
+      .slide-header > .statement {
+        margin: 0;
+      }
+      .slide-header h2 {
+        margin-bottom: 20px;
+      }
+      .slide-body {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--figure-gap);
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 0;
+      }
+      .slide-body > .text {
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .slide-body > .text > :last-child {
+        margin-bottom: 0;
+      }
+      .slide-body > .text > img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .slide.centered-slide {
+        padding: 66px 86px; /* Equal top/bottom padding */
+        text-align: center;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .slide.centered-slide.active {
+        display: flex;
+      }
+
+      .centered-slide > p {
+        margin: 0;
+        font-size: 2.4em;
+        line-height: 1.2;
+      }
+
+      @media print {
+        .slide.centered-slide {
+          display: flex;
+          padding: 18mm 23mm;
+        }
+      }
+
+      /* Figure captions stay above media, which fills the remaining height. */
+      .slide .figure {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        min-height: 0;
+        margin: 0;
+      }
+      .slide .figure > h3,
+      .slide .figure > p {
+        flex: 0 0 auto;
+        width: 100%;
+        margin: 0 0 20px;
+        font-size: 1em;
+        line-height: 1.3;
+        font-weight: normal;
+        text-align: center;
+      }
+      .slide .figure > img,
+      .slide .figure > model-viewer {
+        display: block;
+        flex: 1 1 0;
+        width: 100%;
+        height: 0;
+        min-width: 0;
+        min-height: 0;
+      }
+      .slide .figure > img {
+        object-fit: contain;
+      }
+
+      /* Hide model-viewer's built-in loading bar, not its camera controls. */
+      model-viewer::part(default-progress-bar) {
+        display: none;
+      }
+
+      /* Presentation controls */
+      #counter {
+        position: absolute;
+        bottom: 26px;
+        right: 40px;
+        color: var(--muted);
+        font:
+          17px Arial,
+          sans-serif;
+      }
+      nav {
+        position: fixed;
+        bottom: 10px;
+        left: 12px;
+        display: flex;
+        gap: 6px;
+        opacity: 0.25;
+      }
+      nav:hover,
+      nav:focus-within {
+        opacity: 1;
+      }
+      button {
+        background: white;
+        color: #333;
+        border: 1px solid #bbb;
+        border-radius: 0;
+        padding: 6px 11px;
+        font:
+          15px Arial,
+          sans-serif;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.3;
+        cursor: default;
+      }
+      button:focus-visible {
+        outline: 2px solid #333;
+        outline-offset: 3px;
+      }
+      #math-warning {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: #fff4d6;
+        padding: 10px;
+        font:
+          14px Arial,
+          sans-serif;
+      }
+
+      /* Print every slide, retaining the same column layouts. */
+      @page {
+        size: 320mm 180mm;
+        margin: 0;
+      }
+      @media print {
+        #deck {
+          position: static;
+          transform: none;
+          width: auto;
+          height: auto;
+        }
+        .slide,
+        .slide.active {
+          display: block;
+          position: relative;
+          width: 320mm;
+          height: 180mm;
+          padding: 18mm 23mm;
+          overflow: visible;
+          break-after: page;
+          page-break-after: always;
+        }
+        .slide:last-of-type {
+          break-after: auto;
+          page-break-after: auto;
+        }
+        .slide.title-slide {
+          display: flex;
+        }
+        .slide.figure-slide,
+        .slide.slide-figure,
+        .slide.two-figures {
+          display: flex;
+        }
+        .slide-body > .text {
+          overflow: visible;
+        }
+        nav,
+        #counter,
+        #math-warning {
+          display: none;
+        }
+      }
+
+      /* Keep the scaled canvas inside the viewport, without scrollbars. */
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      .slide {
+        --text-scale: 1;
+        overflow: hidden;
+      }
+      .slide.full-width-figure .slide-body {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .slide-header {
+        overflow: hidden;
+      }
+      .slide .figure {
+        overflow: hidden;
+      }
+      .slide .figure > p,
+      .slide .figure > h3 {
+        font-size: 1em;
+      }
+      .slide-fit-content {
+        width: 100%;
+        min-width: 0;
+      }
+      .slide p {
+        margin-bottom: 0.8em;
+      }
+      .slide h1 {
+        margin-bottom: 0.655em;
+      }
+      .slide h2 {
+        margin-bottom: 0.884em;
+      }
+      .slide ul,
+      .slide ol {
+        margin-top: 0.733em;
+        margin-bottom: 0.733em;
+      }
+      .slide li {
+        margin-top: 0.467em;
+        margin-bottom: 0.467em;
+      }
+      .slide .statement {
+        margin-top: 1.067em;
+        margin-bottom: 1.067em;
+      }
+      .slide-header h2 {
+        margin-bottom: 0.465em;
+      }
+      .slide-header > :last-child,
+      .text > :last-child {
+        margin-bottom: 0;
+      }
+      .slide .figure > p,
+      .slide .figure > h3 {
+        margin-bottom: 0.667em;
+      }
+
+      /* Two full-width figures stacked in equal-height rows beneath the header. */
+      .slide.stacked-figures .slide-body {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        column-gap: 0;
+        row-gap: 16px;
+      }
+
+      @media screen {
+        .slide hide-me.reveal-hidden {
+          display: none;
+        }
+      }
+
+      .slide .red-box {
+        border: 2px solid red;
+        padding: 12px;
+        border-radius: 6px;
+      }
+      .slide .red-box.tight-box {
+        width: fit-content;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+      }
+      /* Plain text throughout this print-friendly copy. */
+      .slide, .slide * {
+        color: #000 !important;
+      }
+      .slide .red-box {
+        border: none;
+        border-radius: 0;
+      }
+      @media print {
+        .slide hide-me.reveal-temporary {
+          display: none;
+        }
+        html, body {
+          width: auto;
+          height: auto;
+          overflow: visible;
+        }
+        #deck {
+          position: static;
+          inset: auto;
+          width: 320mm;
+          height: auto;
+          transform: none;
+        }
+        .slide, .slide.active {
+          --text-scale: 1 !important;
+          font-size: var(--body-size) !important;
+          position: relative;
+          inset: auto;
+          width: 320mm;
+          height: 180mm;
+          overflow: hidden;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+        .slide.centered-slide {
+          display: flex;
+        }
+        .paragraph-pending, .paragraph-current {
+          visibility: visible !important;
+          opacity: 1 !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="math-warning" role="alert" hidden>MathJax could not load. Connect to the internet and reload to render the equations.</div>
+    <main id="deck" aria-label="Presentation">
+      <!-- 1. TITLE -->
+      <section class="slide title-slide active" aria-labelledby="title">
+        <h1 id="title">$\mathbb{Z}_3$-folded surfaces and the complexity of $L(3n,1)$</h1>
+        <p class="author">William Hobkirk</p>
+        <p class="meta">The University of Sydney</p>
+        <p class="meta">Geometry and Topology Seminar · 14/10/2026</p>
+      </section>
+      <!--
+        <section class="slide">
+          <h2>Abstract</h2>
+          <p>In this talk, we introduce $\mathbb{Z}_3$-folded surfaces -- geometric representatives of classes in $H_2(M;\mathbb{Z}_3)$ for a $3$-manifold $M$. We define the $\mathbb{Z}_3$-Thurston “norm”, which measures the minimum complexity of these representatives. This function generalises the $\mathbb{Z}_2$-Thurston norm and provides information about triangulations of $M$. We determine the $\mathbb{Z}_3$-Thurston norm for the family of lens spaces $L(3n,1)$, uncovering some interesting properties of $\mathbb{Z}_3$-folded surfaces along the way. As a corollary, we show that any triangulation of $L(3n,1)$ must have at least $n$ tetrahedra. A refinement of this approach determines the exact minimum number of tetrahedra required to triangulate these spaces, in forthcoming joint work with Jonathan Spreer.</p>
+        </section>
+      -->
+
+      <section class="slide figure-slide">
+        <header class="slide-header">
+          <h2>Generalised triangulations of $3$-manifolds</h2>
+        </header>
+        <div class="slide-body">
+          <div class="text">
+            <p>$\mathcal{T} = (\mathbf{\Delta},\Phi)$</p>
+            <p>$\mathbf{\Delta}$ is a disjoint union of linear tetrahedra</p>
+            <p>$\Phi$ is a collection of isomorphisms of pairs of triangular faces</p>
+          </div>
+          <figure class="figure">
+            <img src="pics/solidtorustriangulation.svg" alt="A triangulation of a solid torus">
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide two-figures">
+        <div class="slide-body">
+          <div class="figure">
+            <h3>$\mathcal{S}(1,2,3)$</h3>
+            <img src="pics/solidtorustriangulation.svg" alt="A triangulation of a solid torus">
+          </div>
+          <figure class="figure">
+            <h3>$|\mathcal{S}(1,2,3)|$</h3>
+            <model-viewer disable-pan src="pics/glbs/one_vertex_solid_torus.glb" camera-controls interaction-prompt="none" alt="A solid torus">
+            </model-viewer>
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide">
+        <h2>Minimal triangulations</h2>
+        <p><hide-me 1>The <b><i>complexity</i></b> $c(M)$ of a $3$-manifold $M$</hide-me><hide-me 2> is the minimal number of tetrahedra required to triangulate $M$.</hide-me></p>
+        <p><hide-me 3><b><i>Minimal triangulations</i></b> </hide-me><hide-me 4>are triangulations that obtain this minimum.</hide-me></p>
+      </section>
+
+
+
+      <section class="slide">
+        <h2>One vertex triangulations</h2>
+        <div class="statement">
+          <p class="label">Theorem 6.1, Jaco and Rubinstein (2002)</p>
+          <p><hide-me 1>If $M$ is closed</hide-me><hide-me 2>, orientable</hide-me><hide-me 3>, and irreducible $3$-manifold</hide-me><hide-me 4> other than $S^3, \mathbb{R}\mathrm{P}^3$ or $L(3,1)$</hide-me><hide-me 5> then any minimal triangulation of $M$ must have <b>one vertex</b>.</hide-me></p>
+        </div>
+
+      </section>
+
+      <section class="slide figure-slide">
+        <header class="slide-header">
+          <h2>Lens spaces</h2>
+        </header>
+        <div class="slide-body">
+          <div class="text">
+            <p>$L(p,q)$ is obtained by identifying two solid tori such that <hide-me 1>a meridional curve of one</hide-me> <hide-me 2>is identified with a $(p,q)$-torus knot on the boundary of the other.</hide-me></p>
+          </div>
+          <figure class="figure">
+            <model-viewer disable-pan src="pics/glbs/L_7_2.glb" camera-controls interaction-prompt="none" alt="">
+            </model-viewer>
+          </figure>
+        </div>
+      </section>
+
+
+      <section class="slide figure-slide full-width-figure">
+        <header class="slide-header">
+          <h2>A Klein bottle embedded in L(4,1)</h2>
+        </header>
+        <div class="slide-body">
+          <figure class="figure">
+            <model-viewer disable-pan src="pics/glbs/l4_1_website.glb" camera-controls interaction-prompt="none" alt="A Klein bottle embedded in L(4,1)">
+            </model-viewer>
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide figure-slide">
+        <header class="slide-header">
+          <h2>Canonical <hide-me 0 2>unoriented</hide-me><hide-me 2>non-orientable</hide-me> surfaces</h2>
+        </header>
+        <div class="slide-body">
+            <div class="text">
+                <p>Uniquely determined by a <hide-me 0 1>$\mathbb{Z}_2$ 1-cocycle of a </hide-me><hide-me 1>$H_2(\mathbb{Z}_2)$ class of a </hide-me><hide-me 1>one-vertex </hide-me>triangulation.</p>
+            </div>
+          <figure class="figure">
+            <model-viewer disable-pan src="pics/glbs/canonicalnonorientable.glb" camera-controls interaction-prompt="none" alt="Elementary pieces of a canonical unoriented surface">
+            </model-viewer>
+          </figure>
+        </div>
+      </section>
+      
+
+      <section class="slide figure-slide">
+        <header class="slide-header">
+          <h2>Bredon &amp; Wood (1969), Rubinstein (1978)</h2>
+        </header>
+        <div class="slide-body">
+          <div class="text">
+            <p><hide-me 1>The maximum Euler characteristic of a </hide-me><hide-me 2 6>connected </hide-me><hide-me 6>non-separating </hide-me><hide-me 3>non-orientable surface </hide-me><hide-me 4>embedded in $L(2n,1)$</hide-me><hide-me 5> is $2-n$.</hide-me></p>
+          </div>
+          <figure class="figure">
+            <model-viewer disable-pan src="pics/glbs/l6_1_2_website.glb" camera-controls interaction-prompt="none" alt="The maximal Euler characteristic connected non-orientable surface that can be embedded in L(6,1)">
+            </model-viewer>
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide figure-slide">
+        <header class="slide-header">
+          <h2>Jaco, Rubinstein, Tillman (2009)</h2>
+        </header>
+        <div class="slide-body">
+          <div class="text">
+            <p><hide-me 1>Determined that $c(L(2n,1)) = 2n-3$ for $n\geq 2$.</hide-me></p>
+            <p><hide-me 2>Proved this by converting </hide-me><hide-me 3>the Bredon &amp; Wood/Rubinstein Euler characteristic bound</hide-me><hide-me 4> into a constraint on the combinatorics of one-vertex triangulations</hide-me><hide-me 5> using canonical non-orientable surfaces.</hide-me></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <h2>From canonical surfaces to complexity bounds</h2>
+        <ul>
+          <li>
+            <strong>Jaco, Rubinstein &amp; Tillmann (2009).</strong>
+            <em>Minimal triangulations for an infinite family of lens spaces.</em>
+            Used canonical surfaces to prove $c(L(2n,1))=2n-3$ for $n\geq 2$.
+          </li>
+          <li>
+            <strong>Jaco, Rubinstein &amp; Tillmann (2013).</strong>
+            <em>$\mathbb{Z}_2$-Thurston norm and complexity of $3$-manifolds.</em>
+            Used the norms of the three nonzero classes in a rank-two subgroup
+            to give a sharp lower bound on triangulation complexity.
+          </li>
+          <li>
+            <strong>Jaco, Rubinstein, Spreer &amp; Tillmann (2020).</strong>
+            <em>$\mathbb{Z}_2$-Thurston norm and complexity of $3$-manifolds, II.</em>
+            Gave a bound from a single nonzero class and strengthened the
+            rank-two bound, with applications to Seifert fibred spaces.
+          </li>
+          <li>
+            <strong>Jaco, Rubinstein, Spreer &amp; Tillmann (2020).</strong>
+            <em>On minimal ideal triangulations of cusped hyperbolic $3$-manifolds.</em>
+            Used the $\mathbb{Z}_2$-Thurston norm to prove that monodromy ideal
+            triangulations of hyperbolic once-punctured torus bundles are minimal.
+          </li>
+        </ul>
+      </section>
+
+
+      <section class="slide centered-slide">
+        <p>How can we generalise these techniques<hide-me 1 2> to study $M$ with $H_2(M;\mathbb{Z}_2)=0$</hide-me><hide-me 2> to study $M$ with $H_2(M;\mathbb{Z}_3)\neq 0$</hide-me>?</p>
+      </section>
+
+      <section class="slide figure-slide">
+        <header class="slide-header">
+          <h2>$\mathbb{Z}_3$-folded surfaces</h2>
+        </header>
+        <div class="slide-body">
+          <div class="text">
+            <p><hide-me 1>A <i>foam</i></hide-me><hide-me 2> with no singular vertices</hide-me><hide-me 3> plus an orientation constraint.</hide-me></p>
+            <p><hide-me 4>A type of <i>rational Seifert surface</i>.</hide-me> </p>
+            <p><hide-me 4>A specialisation of <i>oriented folded surface</i> </hide-me><hide-me 5>from <strong>Turaev (2007).</strong> <em>A function on the homology of 3-manifolds</em>.</hide-me></p>
+          </div>
+          <figure class="figure">
+            <model-viewer disable-pan src="pics/glbs/3foldnbhd.glb" camera-controls interaction-prompt="none" alt="">
+            </model-viewer>
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide figure-slide">
+        <header class="slide-header">
+          <h2>A $\mathbb{Z}_3$-folded surface in $S^3$.</h2>
+        </header>
+        <div class="slide-body">
+          <figure class="figure">
+            <model-viewer disable-pan src="pics/glbs/3foldnbhd.glb" camera-controls interaction-prompt="none" alt="">
+            </model-viewer>
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide figure-slide">
+        <header class="slide-header">
+          <h2>A $\mathbb{Z}_3$-folded surface in $L(3,1)$.</h2>
+        </header>
+        <div class="slide-body">
+          <figure class="figure">
+            <model-viewer disable-pan src="pics/glbs/l3_1_norm_1.glb" camera-controls interaction-prompt="none" alt="">
+            </model-viewer>
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide figure-slide">
+        <header class="slide-header">
+          <h2>Canonical $\mathbb{Z}_3$-folded surfaces$</h2>
+        </header>
+        <div class="slide-body">
+          <div class="text">
+            <p>Depend only on a <hide-me 1>one-vertex </hide-me>triangulation and a <hide-me 2>$H_2(\mathbb{Z}_3)$ class</hide-me><hide-me 0 2>$\mathbb{Z}_3$ $1$-cocycle</hide-me>.</p>
+            <p><hide-me 3>Do not separate the ambient space.</hide-me></p>
+          </div>
+
+          <figure class="figure">
+            <model-viewer disable-pan src="pics/glbs/canonical3fold.glb" camera-controls interaction-prompt="none" alt="" orientation="0deg 0deg 180deg">
+            </model-viewer>
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide">
+        <p>What is <hide-me 0 1>the topological constraint</hide-me><hide-me 1>the maximum Euler characteristic of a non-separating $\mathbb{Z}_3$-folded surface</hide-me><hide-me 2 3> that embeds in a lens space</hide-me><hide-me 3> that embeds in $L(3n,1), n\geq 1$</hide-me>?</p>
+        <p><hide-me 4><b>Answer:</b> 2-n (*)</hide-me></p>
+        <p><hide-me 5>
+          ____, <em>$\mathbb{Z}_p$-folded surfaces and the $\mathbb{Z}_p$-Thurston norm</em>,
+          Theorem 4.21. <a href="https://arxiv.org/abs/2610.09422">arXiv:2610.09422</a> (2026).</hide-me>
+        </p>
+      </section>
+
+      <section class="slide figure-slide full-width-figure">
+        <header class="slide-header">
+          <p>Optimal examples in $L(3,1),L(6,1),L(9,1)$ and $L(12,1)$</p>
+        </header>
+        <div class="slide-body">
+          <div class="figure">
+            <model-viewer disable-pan src="pics/glbs/nice3folded.glb" camera-controls interaction-prompt="none" alt="" orientation="0deg 0deg 180deg" min-camera-orbit="auto auto 5%" camera-orbit="0deg 75deg 40%" min-field-of-view="10deg">
+            </model-viewer>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <p>Canonical $\mathbb{Z}_3$-folded surfaces<hide-me 1> + (*) </hide-me><hide-me 2>+ a lot of combinatorial and topological arguments</p>
+        <p><hide-me 3 6>$\Rightarrow c(L(3n,1)) \geq 3n-3$</hide-me></p>
+        <p><hide-me 4><i>The minimal layered triangulation</i> of $L(3n,1)$</hide-me><hide-me 5> has $3n-3$ tetrahedra (for $n\geq2$)</hide-me></p>
+        <p><hide-me 6>$\Rightarrow c(L(3n,1)) = 3n-3$ for $n\geq 2$</hide-me></p>
+        <p><hide-me 7>
+          ____, Jonathan Spreer <em>The Complexity of L(3n,1)</em>,
+          Theorem 1.1. <a href="https://arxiv.org/abs/2610.09422">arXiv:2610.09422</a> (2026).</hide-me>
+        </p>
+      </section>
+
+
+
+
+      <section class="slide title-slide" aria-labelledby="questions">
+        <h1 id="questions">Questions</h1>
+        <p class="meta">William Hobkirk · william.hobkirk@sydney.edu.au</p>
+        <p class="meta"><a href="https://willhobkirk.com/">willhobkirk.com</a></p>
+      </section>
+
+      <div id="counter" aria-live="polite" aria-atomic="true"></div>
+    </main>
+
+    <nav aria-label="Slide controls">
+      <button id="previous" type="button" aria-label="Previous slide">←</button>
+      <button id="next" type="button" aria-label="Next slide">→</button>
+      <button id="fullscreen" type="button" aria-label="Toggle fullscreen">Fullscreen</button>
+    </nav>
+    <noscript>
+      <style>
+        .slide {
+          display: block;
+          position: relative;
+        }
+        #deck {
+          position: static;
+          transform: none;
+          height: auto;
+        }
+        nav {
+          display: none;
+        }
+      </style>
+    </noscript>
+    <script>
+      (() => {
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const previous = document.getElementById('previous');
+        const next = document.getElementById('next');
+        let current = 0;
+
+        // Fit text after layout, including after MathJax finishes typesetting.
+        slides.forEach((slide) => {
+          if (!slide.querySelector('.slide-body')) {
+            const content = document.createElement('div');
+            content.className = 'slide-fit-content';
+            while (slide.firstChild) content.appendChild(slide.firstChild);
+            slide.appendChild(content);
+          }
+        });
+        function fitSlide(slide) {
+          slide.style.setProperty('--text-scale', 1);
+          function fits() {
+            const body = slide.querySelector('.slide-body');
+            if (body && body.clientHeight < 180) return false;
+            const padding = getComputedStyle(slide);
+            const available =
+              slide.clientHeight -
+              parseFloat(padding.paddingTop) -
+              parseFloat(padding.paddingBottom);
+            const content = slide.querySelector('.slide-fit-content');
+            if (
+              content &&
+              (content.scrollHeight > available + 1 ||
+                content.scrollWidth > content.clientWidth + 1)
+            )
+              return false;
+            for (const text of slide.querySelectorAll('.text, .slide-header')) {
+              if (
+                text.scrollWidth > text.clientWidth + 1 ||
+                text.scrollHeight > text.clientHeight + 1
+              )
+                return false;
+            }
+            for (const figure of slide.querySelectorAll('.figure')) {
+              if (
+                figure.scrollHeight > figure.clientHeight + 1 ||
+                figure.scrollWidth > figure.clientWidth + 1
+              )
+                return false;
+            }
+            return slide.scrollHeight <= slide.clientHeight + 1;
+          }
+          if (fits()) return;
+          let low = 0.05,
+            high = 1;
+          for (let i = 0; i < 15; i++) {
+            const scale = (low + high) / 2;
+            slide.style.setProperty('--text-scale', scale);
+            if (fits()) low = scale;
+            else high = scale;
+          }
+          slide.style.setProperty('--text-scale', low);
+        }
+        let fitFrame;
+        function scheduleFit() {
+          cancelAnimationFrame(fitFrame);
+          fitFrame = requestAnimationFrame(() => fitSlide(slides[current]));
+        }
+        window.addEventListener('load', () => {
+          scheduleFit();
+          if (window.MathJax && MathJax.startup)
+            MathJax.startup.promise.then(scheduleFit);
+        });
+        document.fonts.ready.then(scheduleFit);
+        document
+          .querySelectorAll('img, model-viewer')
+          .forEach((media) => media.addEventListener('load', scheduleFit));
+
+        // In <hide-me 0 2>, the browser exposes both numbers as attribute names.
+        const revealSteps = slides.map((slide) =>
+          Array.from(slide.querySelectorAll('hide-me'), (element) => {
+            const [first, second] = element.getAttributeNames()
+              .filter((name) => /^\d+$/.test(name))
+              .map(Number);
+            const appear = Number.isSafeInteger(first) ? first : 0;
+            const disappear = Number.isSafeInteger(second) && second > appear
+              ? second
+              : null;
+            element.classList.toggle('reveal-temporary', disappear !== null);
+            return { element, appear, disappear };
+          }),
+        );
+        let spacePresses = 0;
+        function updateReveals() {
+          let pending = false;
+          for (const { element, appear, disappear } of revealSteps[current]) {
+            const beforeAppearance = spacePresses < appear;
+            const afterDisappearance = disappear !== null && spacePresses >= disappear;
+            element.classList.toggle('reveal-hidden', beforeAppearance || afterDisappearance);
+            pending ||= beforeAppearance || (disappear !== null && !afterDisappearance);
+          }
+          return pending;
+        }
+
+        function fromHash() {
+          const match = location.hash.match(/^#(\d+)$/);
+          return match ? Number(match[1]) - 1 : 0;
+        }
+        function show(index) {
+          const destination = Math.max(0, Math.min(slides.length - 1, index));
+          if (destination !== current) spacePresses = 0;
+          current = destination;
+          updateReveals();
+          slides.forEach((slide, i) =>
+            slide.classList.toggle('active', i === current),
+          );
+          document.getElementById('counter').textContent =
+            `${current + 1} / ${slides.length}`;
+          previous.disabled = current === 0;
+          next.disabled = current === slides.length - 1;
+          history.replaceState(null, '', '#' + (current + 1));
+          scheduleFit();
+        }
+        function resize() {
+          document.documentElement.style.setProperty(
+            '--scale',
+            Math.min(innerWidth / 1200, Math.max(1, innerHeight - 48) / 675),
+          );
+        }
+        window.addEventListener('resize', scheduleFit);
+        async function fullscreen() {
+          try {
+            if (document.fullscreenElement) await document.exitFullscreen();
+            else if (document.documentElement.requestFullscreen)
+              await document.documentElement.requestFullscreen();
+          } catch (error) {
+            /* Browser fullscreen may be unavailable; normal view still works. */
+          }
+        }
+        previous.addEventListener('click', () => show(current - 1));
+        next.addEventListener('click', () => show(current + 1));
+        document.getElementById('fullscreen').addEventListener('click', fullscreen);
+        document.addEventListener('keydown', (event) => {
+          if (
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.target.closest(
+              'input, textarea, select, button, a, [contenteditable]',
+            )
+          )
+            return;
+          switch (event.key) {
+            case 'ArrowRight':
+            case 'PageDown':
+              show(current + 1);
+              break;
+            case 'ArrowLeft':
+            case 'PageUp':
+              show(current - 1);
+              break;
+            case ' ':
+              if (event.repeat) break;
+              if (event.shiftKey) show(current - 1);
+              else if (updateReveals()) {
+                spacePresses += 1;
+                updateReveals();
+                scheduleFit();
+              } else show(current + 1);
+              break;
+            case 'Home':
+              show(0);
+              break;
+            case 'End':
+              show(slides.length - 1);
+              break;
+            case 'f':
+            case 'F':
+              fullscreen();
+              break;
+            default:
+              return;
+          }
+          event.preventDefault();
+        });
+        // Hidden screen slides have no measurable layout before print.
+        // Reset their scale rather than fitting zero-sized elements.
+        window.addEventListener('beforeprint', () => {
+          cancelAnimationFrame(fitFrame);
+          slides.forEach((slide) => slide.style.setProperty('--text-scale', 1));
+        });
+        window.addEventListener('afterprint', scheduleFit);
+        window.addEventListener('resize', resize);
+        window.addEventListener('hashchange', () => show(fromHash()));
+        resize();
+        show(fromHash());
+      })();
+    </script>
+  </body>
+</html>
