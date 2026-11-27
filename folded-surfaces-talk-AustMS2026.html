@@ -571,7 +571,8 @@
         <div class="slide-body">
             <div class="text">
                 <p><hide-me 1>A triangulation of $M$ and a $\mathbb{Z}_2$-valued $1$-cocycle determine a canonical surface.</hide-me></p>
-                <p><hide-me 2>When the triangulation has one vertex the canonical surface is non-separating.</hide-me></p>
+                <p><hide-me 2>The surface represents the Poincaré dual of the cocycle class in $H_2(M;\mathbb{Z}_2)$.</hide-me></p>
+                <p><hide-me 3>When the triangulation has one vertex the canonical surface is non-separating.</hide-me></p>
             </div>
           <figure class="figure">
             <model-viewer loading="eager" disable-pan src="pics/glbs/canonicalnonorientable.glb" camera-controls interaction-prompt="none" alt="Elementary pieces of a canonical unoriented surface">
@@ -655,7 +656,7 @@
         </div>
       </section>
 
-      <section class="slide figure-slide">
+      <section class="slide figure-slide full-width-figure">
         <header class="slide-header">
           <h2>A $\mathbb{Z}_3$-folded surface in $S^3$.</h2>
         </header>
@@ -667,7 +668,7 @@
         </div>
       </section>
 
-      <section class="slide figure-slide">
+      <section class="slide figure-slide full-width-figure">
         <header class="slide-header">
           <h2>A $\mathbb{Z}_3$-folded surface in $L(3,1)$.</h2>
         </header>
@@ -702,8 +703,9 @@
           William Hobkirk, <em>$\mathbb{Z}_p$-folded surfaces and the $\mathbb{Z}_p$-Thurston norm</em>,
           <u>Theorem 4.21</u>. <a href="https://arxiv.org/abs/2610.09422">arXiv:2610.09422</a> (2026).
         </p>
-        <p><hide-me 1 2 gray>What is a topological constraint on the possible canonical $\mathbb{Z}_3$-folded surfaces of $L(3n,1)$?</hide-me></p>
-        <p><hide-me 2 3>What is the <b>maximum Euler characteristic</b> of a <b>nonempty, non-separating $\mathbb{Z}_3$-folded surface</b> that embeds in $L(3n,1)$?</hide-me><hide-me 3>For $n\geq 1$, the maximum Euler characteristic of a nonempty, non-separating $\mathbb{Z}_3$-folded surface that embeds in $L(3n,1)$ is $2-n$. $(\heartsuit)$</hide-me></p>
+        <p><hide-me 1>What is the maximum Euler characteristic canonical $\mathbb{Z}_3$-folded surfaces of $L(3n,1)$?</hide-me></p>
+        <p><hide-me 2>More generally, what is the maximum Euler characteristic of a nonempty, non-separating $\mathbb{Z}_3$-folded surface that embeds in $L(3n,1)$?</hide-me></p>
+        <p><hide-me 3>The answer to both is $2-n$. $(\textcolor{red}{\varheartsuit})$</hide-me></p>
 
         
       </section>
@@ -714,7 +716,10 @@
         </header>
         <div class="slide-body">
           <div class="figure">
-            <model-viewer loading="eager" disable-pan src="pics/glbs/nice3folded.glb" camera-controls interaction-prompt="none" alt="" orientation="0deg 0deg 180deg">
+            <model-viewer loading="eager" disable-pan src="pics/glbs/nice3folded.glb"
+              camera-controls interaction-prompt="none" alt=""
+              orientation="0deg 0deg 180deg"
+              field-of-view="27deg" min-field-of-view="10deg">
             </model-viewer>
           </div>
         </div>
@@ -731,7 +736,10 @@
         </header>
         <div class="slide-body">
           <figure class="figure">
-            <model-viewer loading="eager" disable-pan src="pics/glbs/adapted_l3_1.glb" camera-controls interaction-prompt="none" alt="">
+            <model-viewer loading="eager" disable-pan src="pics/glbs/adapted_l3_1.glb"
+              camera-controls interaction-prompt="none" alt=""
+              camera-orbit="0deg 75deg 50%"
+              field-of-view="27deg" min-field-of-view="10deg">
             </model-viewer>
           </figure>
         </div>
@@ -808,11 +816,11 @@
           William Hobkirk and Jonathan Spreer, <em>The Complexity of $L(3n,1)$</em>,
           <u>Theorem 1.1</u>. [unpublished] (2026).
         </p>
-        <p><hide-me 1>Canonical $\mathbb{Z}_3$-folded surfaces</hide-me><hide-me 2> + $(\heartsuit)$ </hide-me><hide-me 3>+ a lot of combinatorial and topological arguments</hide-me></p>
+        <p><hide-me 1>Canonical $\mathbb{Z}_3$-folded surfaces</hide-me><hide-me 2> + $(\textcolor{red}{\varheartsuit})$ </hide-me><hide-me 3>+ a lot of combinatorial and topological arguments</hide-me></p>
         <p><hide-me 4 7 gray>$\Rightarrow c(L(3n,1)) \geq 3n-3$ for $n\geq 2$.</hide-me></p>
         <p><hide-me 5>+ The <i>minimal layered triangulation</i> of $L(3n,1)$</hide-me><hide-me 6> has $3n-3$ tetrahedra (for $n\geq2$), Jaco-Rubinstein (2006).</hide-me></p>
         <p><hide-me 7>$\Rightarrow c(L(3n,1)) = 3n-3$ for $n\geq 2$.</hide-me></p>
-        <p><hide-me 8>This is the $L(3n,1)$ case of the lens-space complexity conjecture. See <a href="https://arxiv.org/abs/math/0603601">Jaco–Rubinstein (2006), §6</a> for the formulation in terms of minimal layered triangulations.</hide-me></p>
+        <p><hide-me 8>This is the $L(3n,1)$ case of the lens-space complexity conjecture of Matveev.</hide-me></p>
         
       </section>
 
