@@ -178,6 +178,13 @@
         justify-content: center;
       }
 
+      .slide.logic-summary-slide {
+        padding: 66px 86px; /* Equal top/bottom padding */
+        text-align: center;
+        align-items: center;
+        justify-content: center;
+      }
+
       .slide.centered-slide.active {
         display: flex;
       }
@@ -402,8 +409,8 @@
       }
 
       @media screen {
-        .slide hide-me.reveal-hidden {
-          display: none;
+        .slide .reveal-hidden {
+          visibility: hidden;
         }
         .slide hide-me.reveal-gray,
         .slide hide-me.reveal-gray * {
@@ -427,12 +434,33 @@
       .slide, .slide * {
         color: #000 !important;
       }
-      .slide .red-box {
-        border: none;
-        border-radius: 0;
+      .slide hide-me.reveal-strike {
+        text-decoration-line: line-through;
+        text-decoration-color: red;
+      }
+      /* MathJax's inline boxes need their own line through the formula. */
+      .slide hide-me.reveal-strike mjx-container {
+        position: relative;
+      }
+      .slide hide-me.reveal-strike mjx-container::after {
+        content: "";
+        position: absolute;
+        inset: 50% 0 auto;
+        border-top: 0.06em solid red;
+        pointer-events: none;
       }
       @media print {
-        .slide hide-me.reveal-ending:not([gray]) {
+        .slide .red-box {
+          border: none;
+          border-radius: 0;
+        }
+        .slide hide-me.reveal-strike {
+          text-decoration: none;
+        }
+        .slide hide-me.reveal-strike mjx-container::after {
+          content: none;
+        }
+        .slide hide-me.reveal-ending:not([gray], [strike]) {
           display: none;
         }
         .slide hide-me.reveal-ending[gray],
@@ -482,12 +510,6 @@
         <p class="meta">The University of Sydney</p>
         <p class="meta">AustMS Annual Conference 2026</p>
       </section>
-      <!--
-        <section class="slide">
-          <h2>Abstract</h2>
-          <p>In this talk, we introduce $\mathbb{Z}_3$-folded surfaces -- geometric representatives of classes in $H_2(M;\mathbb{Z}_3)$ for a $3$-manifold $M$. We define the $\mathbb{Z}_3$-Thurston “norm”, which measures the minimum complexity of these representatives. This function generalises the $\mathbb{Z}_2$-Thurston norm and provides information about triangulations of $M$. We determine the $\mathbb{Z}_3$-Thurston norm for the family of lens spaces $L(3n,1)$, uncovering some interesting properties of $\mathbb{Z}_3$-folded surfaces along the way. As a corollary, we show that any triangulation of $L(3n,1)$ must have at least $n$ tetrahedra. A refinement of this approach determines the exact minimum number of tetrahedra required to triangulate these spaces, in forthcoming joint work with Jonathan Spreer.</p>
-        </section>
-      -->
 
       <section class="slide figure-slide">
         <header class="slide-header">
@@ -495,9 +517,9 @@
         </header>
         <div class="slide-body">
           <div class="text">
-            <p>$\mathcal{T} = (\mathbf{\Delta},\Phi)$</p>
-            <p>$\mathbf{\Delta}$ is a disjoint union of linear tetrahedra</p>
-            <p>$\Phi$ is a collection of isomorphisms of pairs of triangular faces</p>
+            <p><hide-me 1>$\mathcal{T} = (\mathbf{\Delta},\Phi)$</hide-me></p>
+            <p><hide-me 2>$\mathbf{\Delta}$ is a disjoint union of linear tetrahedra.</hide-me></p>
+            <p><hide-me 3>$\Phi$ is a collection of isomorphisms of pairs of triangular faces.</hide-me></p>
           </div>
           <figure class="figure">
             <img src="pics/solidtorustriangulation.svg" alt="A triangulation of a solid torus">
@@ -572,7 +594,7 @@
             <div class="text">
                 <p><hide-me 1>A triangulation of $M$ and a $\mathbb{Z}_2$-valued $1$-cocycle determine a canonical surface.</hide-me></p>
                 <p><hide-me 2>The surface represents the Poincaré dual of the cocycle class in $H_2(M;\mathbb{Z}_2)$.</hide-me></p>
-                <p><hide-me 3>When the triangulation has one vertex the canonical surface is non-separating.</hide-me></p>
+                <p><hide-me 3>When the triangulation has <i>one vertex</i> the canonical surface is <i>non-separating.</i></hide-me></p>
             </div>
           <figure class="figure">
             <model-viewer loading="eager" disable-pan src="pics/glbs/canonicalnonorientable.glb" camera-controls interaction-prompt="none" alt="Elementary pieces of a canonical unoriented surface">
@@ -588,7 +610,7 @@
         </header>
         <div class="slide-body">
           <div class="text">
-            <p><hide-me 1>The maximum Euler characteristic of a </hide-me><hide-me 2>closed, connected, non-orientable surface</hide-me><hide-me 3> that can be embedded in $L(2n,1)$</hide-me><hide-me 4> is $2-n$.</hide-me></p>
+            <p><hide-me 1>The max $\chi$ of a </hide-me><hide-me 2>closed, connected, non-orientable surface</hide-me><hide-me 3> embedded in $L(2n,1)$</hide-me><hide-me 4> is $2-n$.</hide-me></p>
           </div>
           <figure class="figure">
             <model-viewer loading="eager" disable-pan src="pics/glbs/l6_1_2_website.glb" camera-controls interaction-prompt="none" alt="The maximal Euler characteristic connected non-orientable surface that can be embedded in L(6,1)">
@@ -597,16 +619,16 @@
         </div>
       </section>
 
-      <section class="slide figure-slide">
-        <header class="slide-header">
-          <h2>Jaco, Rubinstein, Tillmann (2009)</h2>
-        </header>
-        <div class="slide-body">
-          <div class="text">
-            <p><hide-me 1>Determined that $c(L(2n,1)) = 2n-3$ for $n\geq 2$.</hide-me></p>
-            <p><hide-me 2>They used canonical non-orientable surfaces to turn the Bredon–Wood and Rubinstein Euler characteristic bound into a combinatorial constraint on one-vertex triangulations.</hide-me></p>
-          </div>
-        </div>
+      <section class="slide" style='justify-content: center'>
+        <h2>Jaco, Rubinstein, Tillmann (2009)</h2>
+
+        <p><hide-me 1>Canonical non-orientable surfaces</hide-me></p>
+        <hide-me 2><p>+</p>
+        <p>Bredon–Wood/Rubinstein upper bound on $\chi$</p></hide-me>
+        <hide-me 3><p>=</p>
+        <p>A combinatorial constraint on one-vertex triangulations</p></hide-me>
+        <hide-me 4><h3>$\Rightarrow c(L(2n,1)) = 2n-3$ for $n\geq 2$</h3></hide-me>
+
       </section>
 
       <section class="slide">
@@ -633,10 +655,10 @@
 
 
       <section class="slide centered-slide">
-        <p>How can we generalise these techniques<hide-me 1 2> to study $M$ with $H_2(M;\mathbb{Z}_2)=0$</hide-me><hide-me 2> to study $M$ with $H_2(M;\mathbb{Z}_3)\neq 0$</hide-me>?</p>
-        <p><hide-me 3>
-          William Hobkirk, <em>$\mathbb{Z}_p$-folded surfaces and the $\mathbb{Z}_p$-Thurston norm</em>. <a href="https://arxiv.org/abs/2610.09422">arXiv:2610.09422</a> (2026).</hide-me>
-        </p>
+        <p>How can we generalise these techniques<hide-me 0 1 strike> to study $M$ with $H_2(M;\mathbb{Z}_2)=0$</hide-me><hide-me 1> to study $M$ with $H_2(M;\mathbb{Z}_3)\neq 0$</hide-me>?</p>
+        <hide-me 3><p class="red-box tight-box">
+          William Hobkirk, <em>$\mathbb{Z}_p$-folded surfaces and the $\mathbb{Z}_p$-Thurston norm</em>. <a href="https://arxiv.org/abs/2610.09422">arXiv:2610.09422</a> (2026).</p></hide-me>
+        
       </section>
 
       <section class="slide figure-slide">
@@ -647,13 +669,16 @@
           <div class="text">
             <p><hide-me 1>A <i>foam</i></hide-me><hide-me 2> with no singular vertices</hide-me><hide-me 3> plus an orientation constraint.</hide-me></p>
             <p><hide-me 4>A type of <i>rational Seifert surface</i>.</hide-me> </p>
-            <p><hide-me 4>A specialisation of <i>oriented folded surface</i> </hide-me><hide-me 5>from <strong>Turaev (2007).</strong> <em>A function on the homology of 3-manifolds</em>.</hide-me></p>
+            <p><hide-me 4>A specialisation of an <i>oriented folded surface</i> </hide-me><hide-me 5>from <strong>Turaev (2007) </strong> <em>A function on the homology of 3-manifolds</em>.</hide-me></p>
           </div>
           <figure class="figure">
             <model-viewer loading="eager" disable-pan src="pics/glbs/3foldnbhd.glb" camera-controls interaction-prompt="none" alt="">
             </model-viewer>
           </figure>
         </div>
+      </section>
+      <section class="slide centered-slide">
+        <p>A $\mathbb{Z}_3$-folded surface $X$ has a <i>fundamental class</i> $[X]\in H_2(X;\mathbb{Z}_3)$.</p>
       </section>
 
       <section class="slide figure-slide full-width-figure">
@@ -686,9 +711,9 @@
         </header>
         <div class="slide-body">
           <div class="text">
-            <p><hide-me 1>A one-vertex triangulation of $M$ and a $\mathbb{Z}_3$-valued $1$-cocycle determine a canonical folded surface.</hide-me></p>
+            <p><hide-me 1>A triangulation of $M$ and a $\mathbb{Z}_3$-valued $1$-cocycle determine a canonical folded surface.</hide-me></p>
             <p><hide-me 2>The surface represents the Poincaré dual of the cocycle class in $H_2(M;\mathbb{Z}_3)$.</hide-me></p>
-            <p><hide-me 3>For a nonzero class, the canonical surface is non-separating.</hide-me></p>
+            <p><hide-me 3>When the triangulation has <i>one vertex</i>, the canonical $\mathbb{Z}_3$-folded surface is non-separating.</hide-me></p>
           </div>
 
           <figure class="figure">
@@ -703,16 +728,19 @@
           William Hobkirk, <em>$\mathbb{Z}_p$-folded surfaces and the $\mathbb{Z}_p$-Thurston norm</em>,
           <u>Theorem 4.21</u>. <a href="https://arxiv.org/abs/2610.09422">arXiv:2610.09422</a> (2026).
         </p>
-        <p><hide-me 1>What is the maximum Euler characteristic canonical $\mathbb{Z}_3$-folded surfaces of $L(3n,1)$?</hide-me></p>
-        <p><hide-me 2>More generally, what is the maximum Euler characteristic of a nonempty, non-separating $\mathbb{Z}_3$-folded surface that embeds in $L(3n,1)$?</hide-me></p>
-        <p><hide-me 3>The answer to both is $2-n$. $(\textcolor{red}{\varheartsuit})$</hide-me></p>
+        <p><hide-me 1>The maximum $\chi$ of a non-separating $\mathbb{Z}_3$-folded surface embedded in $L(3n,1)$</hide-me></p>
+        <p><hide-me 2>$:= \chi_{\mathbb{Z}_3}(L(3n,1))$</hide-me></p>
+        <p><hide-me 3>$= 2-n$ $(\textcolor{red}{\varheartsuit})$</hide-me></p>
 
-        
+      </section>
+
+      <section class="slide centered-slide">
+        <h2>A tiny slice of the proof of $(\textcolor{red}{\varheartsuit})$</h2>
       </section>
 
       <section class="slide figure-slide full-width-figure">
         <header class="slide-header">
-          <p>Optimal examples in $L(3,1),L(6,1),L(9,1)$ and $L(12,1)$</p>
+          <p>$\chi_{\mathbb{Z}_3}(L(3n,1)) \geq 2-n$ by example</p>
         </header>
         <div class="slide-body">
           <div class="figure">
@@ -726,9 +754,8 @@
       </section>
 
       <section class="slide centered-slide">
-        <h2>A tiny slice of the proof</h2>
+        <h2>$\chi_{\mathbb{Z}_3}(L(3n,1)) \leq 2-n$ is harder...</h2>
       </section>
-
 
       <section class="slide figure-slide full-width-figure">
         <header class="slide-header">
@@ -793,6 +820,7 @@
       <section class="slide figure-slide full-width-figure">
         <header class="slide-header">
           <p>We carry on modifying the <hide-me 1>$\mathbb{Z}_3$-folded surface</hide-me><hide-me 2> and the Heegaard decomposition</hide-me><hide-me 3> until it becomes possible to turn our optimal non-separating $\mathbb{Z}_3$-folded surface in $L(3n,1)$</hide-me><hide-me 4> into a non-separating $\mathbb{Z}_3$-folded surface in $L(3(n-1),1)$.</hide-me></p>
+          <p><hide-me 5>$\Rightarrow \chi_{\mathbb{Z}_3}(L(3n,1))\leq \chi_{\mathbb{Z}_3}(L(3(n-1),1)) - 1$</hide-me></p>
         </header>
         <div class="slide-body">
 
@@ -816,19 +844,23 @@
           William Hobkirk and Jonathan Spreer, <em>The Complexity of $L(3n,1)$</em>,
           <u>Theorem 1.1</u>. [unpublished] (2026).
         </p>
-        <p><hide-me 1>Canonical $\mathbb{Z}_3$-folded surfaces</hide-me><hide-me 2> + $(\textcolor{red}{\varheartsuit})$ </hide-me><hide-me 3>+ a lot of combinatorial and topological arguments</hide-me></p>
-        <p><hide-me 4 7 gray>$\Rightarrow c(L(3n,1)) \geq 3n-3$ for $n\geq 2$.</hide-me></p>
-        <p><hide-me 5>+ The <i>minimal layered triangulation</i> of $L(3n,1)$</hide-me><hide-me 6> has $3n-3$ tetrahedra (for $n\geq2$), Jaco-Rubinstein (2006).</hide-me></p>
-        <p><hide-me 7>$\Rightarrow c(L(3n,1)) = 3n-3$ for $n\geq 2$.</hide-me></p>
-        <p><hide-me 8>This is the $L(3n,1)$ case of the lens-space complexity conjecture of Matveev.</hide-me></p>
+        <p><hide-me 1>Canonical $\mathbb{Z}_3$-folded surfaces</hide-me></p>
+        <hide-me 2><p>+</p><p>$(\textcolor{red}{\varheartsuit})$ upper bound on $\chi$  </p></hide-me>
+        <hide-me 3><p>$\Rightarrow c(L(3n,1)) = 3n-3$ for $n\geq 2$.</p></hide-me>
+        
         
       </section>
 
+      <section class="slide">
+        <h2>Corollaries</h2>
+        <p><hide-me 1>The <i>Minimal layered triangulation</i> of $L(3n,1)$</hide-me><hide-me 2> is <u><b>a</b></u> minimal triangulation, Jaco-Rubinstein (2006).</hide-me></p>
+        <p><hide-me 3>Matveev's lens-space complexity conjecture holds for $L(3n,1)$.</hide-me></p>
+      </section>
 
       <section class="slide title-slide" aria-labelledby="questions">
-        <h1 id="questions">Questions</h1>
+        <h1 id="questions">Questions?</h1>
         <p class="meta">William Hobkirk · william.hobkirk@sydney.edu.au</p>
-        <p class="meta"><a href="https://willhobkirk.com/">willhobkirk.com</a></p>
+        <p class="meta">For more visualisations and article links: <a href="https://willhobkirk.com/">willhobkirk.com</a></p>
       </section>
 
       <div id="counter" aria-live="polite" aria-atomic="true"></div>
@@ -937,22 +969,37 @@
               .filter((name) => /^\d+$/.test(name))
               .map(Number);
             const appear = Number.isSafeInteger(first) ? first : 0;
-            const end = Number.isSafeInteger(second) && second > appear
-              ? second
-              : null;
-            const gray = element.hasAttribute('gray');
+            const strike = element.hasAttribute('strike');
+            // HTML collapses duplicate attribute names, so a lone step with
+            // strike means to strike at the same time as the reveal.
+            const end = strike
+              ? (Number.isSafeInteger(second) ? second : appear)
+              : (Number.isSafeInteger(second) && second > appear ? second : null);
+            const gray = element.hasAttribute('gray') && !strike;
+            // A box wrapped by hide-me is already hidden with its contents.
+            // If the wrapper is inside a box and holds all its content, hide the box itself.
+            const parent = element.parentElement;
+            const visibilityTarget = parent.matches('p.red-box') &&
+              Array.from(parent.childNodes).every((node) =>
+                node === element ||
+                node.nodeType === Node.COMMENT_NODE ||
+                (node.nodeType === Node.TEXT_NODE && !node.textContent.trim())
+              ) ? parent : element;
             element.classList.toggle('reveal-ending', end !== null);
-            return { element, appear, end, gray };
+            return { element, visibilityTarget, appear, end, gray, strike };
           }),
         );
         let spacePresses = 0;
         function updateReveals() {
           let pending = false;
-          for (const { element, appear, end, gray } of revealSteps[current]) {
+          for (const { element, visibilityTarget, appear, end, gray, strike } of revealSteps[current]) {
             const beforeAppearance = spacePresses < appear;
             const reachedEnd = end !== null && spacePresses >= end;
-            element.classList.toggle('reveal-hidden', beforeAppearance || (reachedEnd && !gray));
+            visibilityTarget.classList.toggle('reveal-hidden',
+              beforeAppearance || (reachedEnd && !gray && !strike),
+            );
             element.classList.toggle('reveal-gray', reachedEnd && gray);
+            element.classList.toggle('reveal-strike', reachedEnd && !beforeAppearance && strike);
             pending ||= beforeAppearance || (end !== null && !reachedEnd);
           }
           return pending;
@@ -1001,7 +1048,6 @@
             spacePresses += 1;
             const pending = updateReveals();
             next.disabled = current === slides.length - 1 && !pending;
-            scheduleFit();
           } else show(current + 1);
         }
         next.addEventListener('click', advance);
