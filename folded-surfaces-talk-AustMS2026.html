@@ -655,7 +655,7 @@
 
 
       <section class="slide centered-slide">
-        <p>How can we generalise these techniques<hide-me 0 1 strike> to study $M$ with $H_2(M;\mathbb{Z}_2)=0$</hide-me><hide-me 1> to study $M$ with $H_2(M;\mathbb{Z}_3)\neq 0$</hide-me>?</p>
+        <p>How can we generalise these techniques to study $M$ with <hide-me 0 1 strike>$H_2(M;\mathbb{Z}_2)=0?$</hide-me><hide-me 1>$H_2(M;\mathbb{Z}_3)\neq 0$?</hide-me></p>
         <hide-me 3><p class="red-box tight-box">
           William Hobkirk, <em>$\mathbb{Z}_p$-folded surfaces and the $\mathbb{Z}_p$-Thurston norm</em>. <a href="https://arxiv.org/abs/2610.09422">arXiv:2610.09422</a> (2026).</p></hide-me>
         
@@ -679,6 +679,7 @@
       </section>
       <section class="slide centered-slide">
         <p>A $\mathbb{Z}_3$-folded surface $X$ has a <i>fundamental class</i> $[X]\in H_2(X;\mathbb{Z}_3)$.</p>
+        <hide-me 1><p>A $\mathbb{Z}_3$-folded surface embedded in a $3$-manifold $M$ represents a class in $H_2(M;\mathbb{Z}_3)$.</p></hide-me>
       </section>
 
       <section class="slide figure-slide full-width-figure">
@@ -730,12 +731,12 @@
         </p>
         <p><hide-me 1>The maximum $\chi$ of a non-separating $\mathbb{Z}_3$-folded surface embedded in $L(3n,1)$</hide-me></p>
         <p><hide-me 2>$:= \chi_{\mathbb{Z}_3}(L(3n,1))$</hide-me></p>
-        <p><hide-me 3>$= 2-n$ $(\textcolor{red}{\varheartsuit})$</hide-me></p>
+        <p><hide-me 3>$= 2-n$</hide-me></p>
 
       </section>
 
       <section class="slide centered-slide">
-        <h2>A tiny slice of the proof of $(\textcolor{red}{\varheartsuit})$</h2>
+        <h2>A tiny slice of the proof</h2>
       </section>
 
       <section class="slide figure-slide full-width-figure">
@@ -805,6 +806,22 @@
         </div>
       </section>
 
+      <section class="slide two-figures">
+        <header class="slide-header">
+          <h3>Make the surgeries preserve non-separation...</h3>
+        </header>
+        <div class="slide-body">
+          <div class="figure">
+            <model-viewer loading="eager" disable-pan src="pics/glbs/reduced2compression.glb" camera-controls interaction-prompt="none" alt="">
+            </model-viewer>
+          </div>
+          <div class="figure">
+            <model-viewer loading="eager" disable-pan src="pics/glbs/reduced4compression.glb" camera-controls interaction-prompt="none" alt="">
+            </model-viewer>
+          </div>
+        </div>
+      </section>
+
       <section class="slide figure-slide full-width-figure">
         <header class="slide-header">
           <h3>To maximally simplify the intersection pattern...</h3>
@@ -820,7 +837,6 @@
       <section class="slide figure-slide full-width-figure">
         <header class="slide-header">
           <p>We carry on modifying the <hide-me 1>$\mathbb{Z}_3$-folded surface</hide-me><hide-me 2> and the Heegaard decomposition</hide-me><hide-me 3> until it becomes possible to turn our optimal non-separating $\mathbb{Z}_3$-folded surface in $L(3n,1)$</hide-me><hide-me 4> into a non-separating $\mathbb{Z}_3$-folded surface in $L(3(n-1),1)$.</hide-me></p>
-          <p><hide-me 5>$\Rightarrow \chi_{\mathbb{Z}_3}(L(3n,1))\leq \chi_{\mathbb{Z}_3}(L(3(n-1),1)) - 1$</hide-me></p>
         </header>
         <div class="slide-body">
 
@@ -829,12 +845,18 @@
           </div>
         </div>
       </section>
-
+      
+      <section class="slide centered-slide">
+        <h2>Derive a recursion relation...</h2>
+        <p>$\Rightarrow \chi_{\mathbb{Z}_3}(L(3n,1))\leq \chi_{\mathbb{Z}_3}(L(3(n-1),1)) - 1$</p>
+        <p><hide-me 1>$\Rightarrow \chi_{\mathbb{Z}_3}(L(3n,1))\leq \chi_{\mathbb{Z}_3}(L(3,1))-(n-1)$</hide-me></p>
+        <p><hide-me 2>$\Rightarrow \chi_{\mathbb{Z}_3}(L(3n,1))\leq 2-n$</hide-me></p>
+      </section>
 
       <section class="slide centered-slide">
         <h2>An application to complexity...</h2>
         <p><hide-me 1>
-          William Hobkirk and Jonathan Spreer, <em>The Complexity of $L(3n,1)$</em>. [unpublished] (2026).</hide-me>
+          William Hobkirk and Jonathan Spreer, <em>The Complexity of $L(3n,1)$</em>. (2026).</hide-me>
         </p>
       </section>
 
@@ -845,8 +867,8 @@
           <u>Theorem 1.1</u>. [unpublished] (2026).
         </p>
         <p><hide-me 1>Canonical $\mathbb{Z}_3$-folded surfaces</hide-me></p>
-        <hide-me 2><p>+</p><p>$(\textcolor{red}{\varheartsuit})$ upper bound on $\chi$  </p></hide-me>
-        <hide-me 3><p>$\Rightarrow c(L(3n,1)) = 3n-3$ for $n\geq 2$.</p></hide-me>
+        <hide-me 2><p>+</p><p> Upper bound on $\chi$  </p></hide-me>
+        <hide-me 3><p style="red-box tight-box">$\Rightarrow c(L(3n,1)) = 3n-3 \text{ for } n\geq 2$.</p></hide-me>
         
         
       </section>
