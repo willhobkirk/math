@@ -511,6 +511,11 @@
         <p class="meta">AustMS Annual Conference 2026</p>
       </section>
 
+
+      <section class="slide centered-slide">
+        <p>What $2$-dimensional <i>things</i> can embed in a given $3$-manifold?</p>
+      </section>
+
       <section class="slide figure-slide">
         <header class="slide-header">
           <h2>Generalised triangulations of $3$-manifolds</h2>
@@ -542,9 +547,10 @@
       </section>
 
       <section class="slide">
-        <p><hide-me 1>The <b><i>complexity</i></b> $c(M)$ of a $3$-manifold $M$ is the minimum number of tetrahedra in a generalised triangulation of $M$.</hide-me></p>
-        <p><hide-me 2><b><i>Minimal triangulations</i></b> attain this minimum.</hide-me></p>
-        <p><hide-me 3>Jaco and Rubinstein (2003): </hide-me><hide-me 4>If $M$ is a closed, orientable, irreducible $3$-manifold</hide-me><hide-me 5> other than $S^3$, $\mathbb{R}\mathrm{P}^3$ or $L(3,1)$</hide-me><hide-me 6>, then any minimal triangulation of $M$ has <b>one vertex</b>.</hide-me></p>
+        <h2>Minimal triangulations</h2>
+        <p><hide-me 1>The <b><i>complexity</i></b> $c(M)$ of a $3$-manifold $M$</hide-me><hide-me 2> is the minimum number of tetrahedra in a triangulation of $M$.</hide-me></p>
+        <p><hide-me 3><b><i>Minimal triangulations</i></b> attain this minimum.</hide-me></p>
+        <p><hide-me 4>Jaco and Rubinstein (2003): </hide-me><hide-me 5>If $M$ is a closed, orientable, irreducible $3$-manifold</hide-me><hide-me 6> other than $S^3$, $\mathbb{R}\mathrm{P}^3$ or $L(3,1)$</hide-me><hide-me 7>, then any minimal triangulation of $M$ has <b>one vertex</b>.</hide-me></p>
       </section>
 
 
@@ -566,7 +572,7 @@
 
       <section class="slide figure-slide full-width-figure">
         <header class="slide-header">
-          <h2>A Klein bottle embedded in L(4,1)</h2>
+          <h2>A Klein bottle embedded in $L(4,1)$</h2>
         </header>
         <div class="slide-body">
           <figure class="figure">
@@ -577,23 +583,25 @@
         </div>
       </section>
 
-      <section class="slide figure-slide">
+      <section class="slide figure-slide full-width-figure">
         <header class="slide-header">
-          <h2>Canonical unoriented surfaces</h2>
+          <h2>$\mathbb{R}\mathrm{P}^2$ embedded in $L(2,1) = \mathbb{R}\mathrm{P}^3$</h2>
         </header>
         <div class="slide-body">
-            <div class="text">
-                <p><hide-me 1>A triangulation of $M$ and a $\mathbb{Z}_2$-valued $1$-cocycle determine a canonical surface.</hide-me></p>
-                <p><hide-me 2>The surface represents the Poincaré dual of the cocycle class in $H_2(M;\mathbb{Z}_2)$.</hide-me></p>
-                <p><hide-me 3>When the triangulation has <i>one vertex</i> the canonical surface is <i>non-separating.</i></hide-me></p>
-            </div>
           <figure class="figure">
-            <model-viewer loading="eager" disable-pan src="pics/glbs/canonicalnonorientable.glb" camera-controls interaction-prompt="none" alt="Elementary pieces of a canonical unoriented surface">
+            <model-viewer loading="eager" disable-pan src="pics/glbs/l2_1_website.glb" camera-controls interaction-prompt="none" camera-orbit="0deg 75deg 50%"
+              field-of-view="27deg" min-field-of-view="10deg">
             </model-viewer>
           </figure>
         </div>
       </section>
-      
+
+      <section class="slide centered-slide">
+        <p>Can $\mathbb{R}\mathrm{P}^2$ embed in $L(4,1)$?</p>
+        <hide-me 1><h2>No</h2></hide-me>
+      </section>
+
+
 
       <section class="slide figure-slide">
         <header class="slide-header">
@@ -605,6 +613,23 @@
           </div>
           <figure class="figure">
             <model-viewer loading="eager" disable-pan src="pics/glbs/l6_1_2_website.glb" camera-controls interaction-prompt="none" alt="The maximal Euler characteristic connected non-orientable surface that can be embedded in L(6,1)">
+            </model-viewer>
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide figure-slide">
+        <header class="slide-header">
+          <h2>Surfaces and triangulations</h2>
+        </header>
+        <div class="slide-body">
+            <div class="text">
+                <p><hide-me 1>A triangulation of $M$ and a $\mathbb{Z}_2$-valued $1$-cocycle determine a canonical surface.</hide-me></p>
+                <p><hide-me 2>The surface represents the Poincaré dual of the cocycle class in $H_2(M;\mathbb{Z}_2)$.</hide-me></p>
+                <p><hide-me 3>When the triangulation has <i>one vertex</i> the canonical surface is <i>non-separating.</i></hide-me></p>
+            </div>
+          <figure class="figure">
+            <model-viewer loading="eager" disable-pan src="pics/glbs/canonicalnonorientable.glb" camera-controls interaction-prompt="none" alt="Elementary pieces of a canonical unoriented surface">
             </model-viewer>
           </figure>
         </div>
