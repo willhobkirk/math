@@ -547,7 +547,7 @@
       </section>
 
       <section class="slide">
-        <h2>Minimal triangulations</h2>
+        <h2>Complexity</h2>
         <p><hide-me 1>The <b><i>complexity</i></b> $c(M)$ of a $3$-manifold $M$</hide-me><hide-me 2> is the minimum number of tetrahedra in a triangulation of $M$.</hide-me></p>
         <p><hide-me 3><b><i>Minimal triangulations</i></b> attain this minimum.</hide-me></p>
         <p><hide-me 4>Jaco and Rubinstein (2003): </hide-me><hide-me 5>If $M$ is a closed, orientable, irreducible $3$-manifold</hide-me><hide-me 6> other than $S^3$, $\mathbb{R}\mathrm{P}^3$ or $L(3,1)$</hide-me><hide-me 7>, then any minimal triangulation of $M$ has <b>one vertex</b>.</hide-me></p>
@@ -569,6 +569,19 @@
         </div>
       </section>
 
+      <section class="slide figure-slide full-width-figure">
+        <header class="slide-header">
+          <h2>$\mathbb{R}\mathrm{P}^2$ embedded in $L(2,1) = \mathbb{R}\mathrm{P}^3$</h2>
+        </header>
+        <div class="slide-body">
+          <figure class="figure">
+            <model-viewer loading="eager" disable-pan src="pics/glbs/l2_1_website.glb" camera-controls interaction-prompt="none" camera-orbit="0deg 75deg 50%"
+              field-of-view="27deg" min-field-of-view="10deg">
+            </model-viewer>
+          </figure>
+        </div>
+      </section>
+
 
       <section class="slide figure-slide full-width-figure">
         <header class="slide-header">
@@ -577,19 +590,6 @@
         <div class="slide-body">
           <figure class="figure">
             <model-viewer loading="eager" disable-pan src="pics/glbs/l4_1_website.glb" camera-controls interaction-prompt="none" alt="A Klein bottle embedded in L(4,1)" camera-orbit="0deg 75deg 50%"
-              field-of-view="27deg" min-field-of-view="10deg">
-            </model-viewer>
-          </figure>
-        </div>
-      </section>
-
-      <section class="slide figure-slide full-width-figure">
-        <header class="slide-header">
-          <h2>$\mathbb{R}\mathrm{P}^2$ embedded in $L(2,1) = \mathbb{R}\mathrm{P}^3$</h2>
-        </header>
-        <div class="slide-body">
-          <figure class="figure">
-            <model-viewer loading="eager" disable-pan src="pics/glbs/l2_1_website.glb" camera-controls interaction-prompt="none" camera-orbit="0deg 75deg 50%"
               field-of-view="27deg" min-field-of-view="10deg">
             </model-viewer>
           </figure>
@@ -671,7 +671,7 @@
 
 
       <section class="slide centered-slide">
-        <p>How can we generalise these techniques to study $M$ with <hide-me 0 1 strike>$H_2(M;\mathbb{Z}_2)=0?$</hide-me><hide-me 1>$H_2(M;\mathbb{Z}_3)\neq 0$?</hide-me></p>
+        <p>How can we generalise these techniques to study $M$ with <hide-me 0 1 strike>$H_2(M;\mathbb{Z}_2)=0?$</hide-me><hide-me 1 2 strike>$H_2(M;\mathbb{Z}_p)\neq 0?$</hide-me><hide-me 2>$H_2(M;\mathbb{Z}_3)\neq 0?$</hide-me></p>
         <hide-me 2><p class="red-box tight-box">
           William Hobkirk, <em>$\mathbb{Z}_p$-folded surfaces and the $\mathbb{Z}_p$-Thurston norm</em>. <a href="https://arxiv.org/abs/2610.09422">arXiv:2610.09422</a> (2026).</p></hide-me>
         
@@ -865,25 +865,27 @@
         <h2>Derive a recursion relation...</h2>
         <p>$\Rightarrow \chi_{\mathbb{Z}_3}(L(3n,1))\leq \chi_{\mathbb{Z}_3}(L(3(n-1),1)) - 1$</p>
         <p><hide-me 1>$\Rightarrow \chi_{\mathbb{Z}_3}(L(3n,1))\leq \chi_{\mathbb{Z}_3}(L(3,1))-(n-1)$</hide-me></p>
-        <p><hide-me 2>$\chi_{\mathbb{Z}_3}(L(3,1)) = 1$ (easy)</hide-me></p>
+        <p><hide-me 2>$\chi_{\mathbb{Z}_3}(L(3,1)) = 1$ <span style="color: green"><i>EASY</i></span></hide-me></p>
         <p><hide-me 3>$\Rightarrow \chi_{\mathbb{Z}_3}(L(3n,1))\leq 2-n$</hide-me></p>
       </section>
 
       <section class="slide centered-slide">
         <h2>An application to complexity</h2>
         <hide-me 1><p class="red-box tight-box">
-          William Hobkirk and Jonathan Spreer, <em>The Complexity of $L(3n,1)$</em>. (2026).</p></hide-me>
+          William Hobkirk and Jonathan Spreer, <em>The Complexity of $L(3n,1)$</em>. <a href="https://arxiv.org/abs/2611.41185">arXiv:2611.41185</a> (2026).</p></hide-me>
         
       </section>
 
 
       <section class="slide">
         <p>
-          William Hobkirk and Jonathan Spreer, <em>The Complexity of $L(3n,1)$</em>. (2026).
+          William Hobkirk and Jonathan Spreer, <em>The Complexity of $L(3n,1)$</em>. <a href="https://arxiv.org/abs/2611.41185">arXiv:2611.41185</a> (2026).
         </p>
         <p><hide-me 1>Canonical $\mathbb{Z}_3$-folded surfaces</hide-me></p>
         <hide-me 2><p>+</p><p> My upper bound on $\chi$  </p></hide-me>
-        <hide-me 3><h1 class="red-box tight-box">$\Rightarrow c(L(3n,1)) = 3n-3 \text{ for } n\geq 2$.</h1></hide-me>
+        <hide-me 3><p>=</p>
+        <p>A combinatorial constraint on one-vertex triangulations</p></hide-me>
+        <hide-me 4><h1 class="red-box tight-box">$\Rightarrow c(L(3n,1)) = 3n-3 \text{ for } n\geq 2$.</h1></hide-me>
         
       </section>
 
